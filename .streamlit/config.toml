@@ -1,0 +1,8 @@
+[server]
+# Use polling watcher to avoid Streamlit walking into third-party packages
+# like transformers that have optional imports (torchvision, etc.)
+fileWatcherType = "poll"
+
+[logger]
+# Silence the watcher tracebacks for missing optional torch deps
+level = "error"

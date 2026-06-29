@@ -1,0 +1,30 @@
+[
+  {
+    "test_id": "test_001",
+    "description": "Aadhaar number detection",
+    "text": "User aadhaar is 2345 6789 0123 and mobile is 9876543210",
+    "expected_detections": [
+      {"type": "regex", "pattern": "aadhaar"},
+      {"type": "regex", "pattern": "indian_mobile"}
+    ],
+    "expected_min_risk": 8
+  },
+  {
+    "test_id": "test_002",
+    "description": "API key entropy detection",
+    "text": "API_KEY=sk-prod-xK9mP2qLvR8nJwYtAb3cDeFgHiJkLmNoPqRsTuVwXyZ1234",
+    "expected_detections": [
+      {"type": "entropy"}
+    ],
+    "expected_min_risk": 4
+  },
+  {
+    "test_id": "test_003",
+    "description": "PAN card detection",
+    "text": "Employee PAN: ABCDE1234F linked to account 123456789012",
+    "expected_detections": [
+      {"type": "regex", "pattern": "pan"}
+    ],
+    "expected_min_risk": 4
+  }
+]
